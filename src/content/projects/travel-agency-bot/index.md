@@ -3,7 +3,7 @@ title: "Бот для заявок турагентства в Telegram и MAX"
 type: "Бот, два мессенджера"
 kind: bot
 year: 2026
-order: 4
+order: 6
 summary: "Заявка на подбор тура собирается за один диалог и уходит менеджеру в готовом виде. Один сценарий работает в двух мессенджерах."
 client: "Турагентство"
 repo: "https://github.com/Alexashin/suntour_bots"

@@ -5,7 +5,6 @@ const { current } = Astro.props;
 // На главной ссылки ведут к разделам, на внутренних страницах к разделам главной.
 const links = [
   { id: 'work', label: 'Проекты' },
-  { id: 'process', label: 'Как работаю' },
   { id: 'about', label: 'Обо мне' },
   { id: 'contact', label: 'Контакты' },
 ];
@@ -18,7 +17,7 @@ const links = [
         <a href={`/#${l.id}`} data-spy={l.id} aria-current={current === l.id ? 'true' : undefined}>{l.label}</a>
       ))}
     </nav>
-    <a class="btn" href={profile.telegram.url}>Написать</a>
+    <a class="btn" href={profile.resume}>Резюме</a>
   </div>
 </header>
 

@@ -3,7 +3,7 @@ title: "Перенос меню и техкарт в новую кассу"
 type: "Автоматизация данных"
 kind: data
 year: 2026
-order: 6
+order: 5
 summary: "Скрипт собрал импорт из 21 Excel-файла и нашёл ошибки до загрузки в кассу. Работа на неделю сделана за день."
 client: "Кафе"
 stack: ["Python", "openpyxl", "Tkinter", "PyInstaller"]

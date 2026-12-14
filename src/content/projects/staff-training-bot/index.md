@@ -3,9 +3,10 @@ title: "Обучение и аттестация сотрудников в Teleg
 type: "Бот, обучающая система"
 kind: bot
 year: 2025
-order: 5
+order: 4
 summary: "Модули, уроки, тест после каждого урока и итоговая аттестация. Руководитель решает о допуске к работе по данным."
 client: "Действующая организация"
+status: "Внедрено"
 repo: "https://github.com/Alexashin/portal-manager"
 stack: ["Python", "aiogram", "PostgreSQL", "Docker"]
 metrics:

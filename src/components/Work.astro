@@ -34,7 +34,7 @@ const isShort = (p: CollectionEntry<'projects'>) =>
           <div class="cap" data-reveal style="--d:1">
             <span class="name">{p.data.title}</span>
             <span class="sum">{p.data.summary}</span>
-            <span class="meta tnum">{p.data.type} · {p.data.year}</span>
+            <span class="meta tnum">{[p.data.type, p.data.year, p.data.status].filter(Boolean).join(' · ')}</span>
           </div>
         </a>
       </li>
@@ -67,7 +67,7 @@ const isShort = (p: CollectionEntry<'projects'>) =>
   .name { font-size: var(--step-lead); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; transition: color 0.2s; }
   .item:hover .name, .item:focus-visible .name { color: var(--accent-text); }
   .sum { color: var(--ink); font-size: var(--step-body); line-height: 1.45; max-width: 52ch; }
-  .meta { color: var(--muted); font-size: var(--step-small); white-space: nowrap; }
+  .meta { color: var(--muted); font-size: var(--step-small); }
 
   .strip { padding-left: var(--m); }
   .cap { padding-left: var(--m); }

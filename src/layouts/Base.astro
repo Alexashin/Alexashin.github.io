@@ -4,12 +4,12 @@ import { profile } from '../data/profile';
 
 interface Props { title?: string; description?: string; path?: string; }
 const { title, description = `${profile.name}: ${profile.tagline.toLowerCase()}. Реальные проекты, стек и контакты.`, path = '/' } = Astro.props;
-const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name}, разработчик ботов, веб-панелей и автоматизации`;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name}, ${profile.role}`;
 const url = new URL(path, Astro.site).href;
 const og = new URL('/og.png', Astro.site).href;
 const ym = import.meta.env.PUBLIC_YM_ID;
 const person = {
-  '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: 'Разработчик',
+  '@context': 'https://schema.org', '@type': 'Person', name: profile.name, jobTitle: profile.role,
   url: Astro.site?.href, sameAs: [profile.github, profile.telegram.url], email: profile.email,
   address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'RU' },
 };

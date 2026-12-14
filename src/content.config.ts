@@ -13,6 +13,7 @@ const projects = defineCollection({
       order: z.number(),
       summary: z.string().max(220),
       client: z.string(), // обезличенный заказчик
+      status: z.enum(['Разработка завершена, ожидает запуска', 'Бета', 'Внедрено', 'Использована на мероприятии']).optional(),
       repo: z.string().url().optional(),
       stack: z.array(z.string()),
       metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),

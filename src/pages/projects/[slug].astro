@@ -49,6 +49,7 @@ const d = project.data;
     <div class="body wrap grid">
       <aside class="meta small" data-reveal>
         <dl>
+          {d.status && <div><dt class="muted">Статус</dt><dd>{d.status}</dd></div>}
           <div><dt class="muted">Заказчик</dt><dd>{d.client}</dd></div>
           <div><dt class="muted">Тип</dt><dd>{d.type}, {d.year}</dd></div>
           <div><dt class="muted">Стек</dt><dd>{d.stack.join(', ')}</dd></div>

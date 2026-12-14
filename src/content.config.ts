@@ -30,17 +30,6 @@ const projects = defineCollection({
     }),
 });
 
-/** Группа возможностей на главной. */
-const services = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/services' }),
-  schema: z.object({
-    group: z.string(),
-    order: z.number(),
-    // Позиция прайс-листа: название, пояснение, стартовая цена, ссылка на проект-пример
-    items: z.array(z.object({ name: z.string(), note: z.string(), price: z.string(), project: z.string().optional() })),
-  }),
-});
-
 /** Достижения и публикации. */
 const achievements = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/achievements' }),
@@ -52,4 +41,4 @@ const achievements = defineCollection({
   }),
 });
 
-export const collections = { projects, services, achievements };
+export const collections = { projects, achievements };

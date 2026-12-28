@@ -13,11 +13,11 @@ export const featuredCases = [
   {
     slug: 'samplit',
     name: 'Samplit',
-    subtitle: 'Сервер лицензий и выпуски',
-    contribution: 'Плагин, сервер, веб-панель и выпуск в совместном проекте со звукорежиссёром.',
-    evidence: 'Лицензии, подписанные выпуски, временные ссылки на файлы и автоматизированный деплой с откатом.',
-    stack: ['Python', 'FastAPI', 'SQLite', 'Docker', 'GitHub Actions', 'Preact'],
-    galleryIndex: 5,
+    subtitle: 'Аудиоэкосистема: инструмент и backend',
+    contribution: 'Плагин, инструменты подготовки звуков, лицензирование, панель и CI/CD.',
+    evidence: 'Многомикрофонный движок, версионированные пакеты, офлайн-лицензии и каналы выпуска.',
+    stack: ['C++20', 'JUCE', 'Python', 'FastAPI', 'SQLite', 'GitHub Actions'],
+    galleryIndex: 0,
     metricIndexes: [0, 1],
   },
   {

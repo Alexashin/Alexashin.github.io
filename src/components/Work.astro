@@ -12,7 +12,7 @@ const isShort = (p: CollectionEntry<'projects'>) =>
 ---
 <section id="work" class="work" aria-labelledby="work-h">
   <div class="rail wrap">
-    <h2 id="work-h" data-reveal>Проекты</h2>
+    <h2 id="work-h" data-reveal>Все проекты</h2>
     <div class="filters" role="group" aria-label="Фильтр по типу" data-reveal style="--d:1">
       <button type="button" data-kind="all" aria-pressed="true">Все <span class="tnum">{projects.length}</span></button>
       {present.map((k) => <button type="button" data-kind={k} aria-pressed="false">{kinds[k]} <span class="tnum">{projects.filter((p) => p.data.kind === k).length}</span></button>)}

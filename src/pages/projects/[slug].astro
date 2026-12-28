@@ -5,6 +5,7 @@ import SiteBar from '../../components/SiteBar.astro';
 import Runs from '../../components/Runs.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Footer from '../../components/Footer.astro';
+import { featuredCases } from '../../data/featured';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const featured = featuredCases.find((item) => item.slug === project.id);
 ---
 <Base title={d.title} description={d.summary} path={`/projects/${project.id}/`}>
   <SiteBar current="work" />
@@ -22,10 +24,27 @@ const d = project.data;
       <p class="sum" data-reveal style="--d:1">{d.summary}</p>
     </header>
 
+    {featured && (
+      <section class="brief wrap" aria-labelledby="brief-h">
+        <div class="brief-inner">
+          <div class="brief-copy">
+            <p class="small brief-label">{d.status}</p>
+            <h2 id="brief-h">Мой вклад и технические решения</h2>
+            <p>{featured.contribution}</p>
+            <p>{featured.evidence}</p>
+            <p class="small muted">{featured.stack.join(' · ')}</p>
+          </div>
+          <dl class="brief-facts">
+            {d.metrics.map((m) => <div><dt class="small muted">{m.label}</dt><dd>{m.value}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+    )}
+
     {d.gallery.length <= 2 ? (
       <section class="split wrap grid" aria-label="Кадры и цифры">
         <div class="pic" data-reveal><Runs project={project} height={460} fit={780} /></div>
-        {d.metrics.length > 0 && (
+        {!featured && d.metrics.length > 0 && (
           <ul class="stack" data-reveal style="--d:1">
             {d.metrics.map((m) => <li><span class="v">{m.value}</span><span class="l small">{m.label}</span></li>)}
           </ul>
@@ -36,7 +55,7 @@ const d = project.data;
         <section class="shots wrap" aria-label="Кадры проекта">
           <Runs project={project} height={d.gallery[0]?.frame === 'mobile' ? 420 : 300} />
         </section>
-        {d.metrics.length > 0 && (
+        {!featured && d.metrics.length > 0 && (
           <section class="metrics" aria-label="Цифры">
             <ul class="wrap" style={`--n:${d.metrics.length}`}>
               {d.metrics.map((m, i) => <li data-reveal style={`--d:${i}`}><span class="v">{m.value}</span><span class="l small">{m.label}</span></li>)}
@@ -75,6 +94,16 @@ const d = project.data;
   .top > h1, .top > .sum { grid-column: 1 / span 10; }
   h1 { font-size: var(--step-display); line-height: 0.98; max-width: 16em; }
   .sum { font-size: var(--step-lead); line-height: 1.3; max-width: 34em; letter-spacing: -0.01em; }
+  .brief { margin-bottom: clamp(24px, 4vw, 56px); }
+  .brief-inner { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); background: var(--surface); padding: clamp(20px, 4vw, 48px); align-items: start; }
+  .brief-copy { display: flex; flex-direction: column; gap: 12px; max-width: 60ch; }
+  .brief-copy h2 { font-size: var(--step-lead); line-height: 1.2; }
+  .brief-label { color: var(--accent-text); font-weight: 600; }
+  .brief-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 16px; align-items: start; }
+  .brief-facts > div { display: flex; flex-direction: column; }
+  .brief-facts dd { order: -1; font-size: var(--step-title); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+  .brief-facts dt { line-height: 1.35; margin-top: 6px; }
+  @media (max-width: 760px) { .brief-inner { grid-template-columns: 1fr; } }
   .shots { padding-block: 0; }
   .split { align-items: start; row-gap: 32px; }
   .pic { grid-column: 1 / span 8; }
